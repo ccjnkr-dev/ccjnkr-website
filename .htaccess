@@ -1,0 +1,6 @@
+Options -Indexes
+Require expr "%{REQUEST_URI} == '/ccjnkr' || %{REQUEST_URI} == '/ccjnkr/'"
+
+RewriteEngine On
+RewriteCond %{REQUEST_URI} ^/ccjnkr/?$
+RewriteRule ^$ /ccjnkr/public/ [R=302,L]

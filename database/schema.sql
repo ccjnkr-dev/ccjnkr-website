@@ -1,0 +1,53 @@
+CREATE TABLE IF NOT EXISTS administrators (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    email VARCHAR(254) UNIQUE NOT NULL,
+    password_hash VARCHAR(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS services (
+    slug VARCHAR(40) PRIMARY KEY,
+    description TEXT NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS projects (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(140) NOT NULL,
+    category VARCHAR(40) NOT NULL,
+    description VARCHAR(400) NOT NULL,
+    details TEXT NOT NULL,
+    technologies VARCHAR(255) NOT NULL,
+    image_url VARCHAR(500) NOT NULL,
+    website VARCHAR(500) NOT NULL DEFAULT '',
+    is_sample TINYINT NOT NULL DEFAULT 0,
+    featured TINYINT NOT NULL DEFAULT 0,
+    published TINYINT NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS inquiries (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    request_key CHAR(64) UNIQUE NOT NULL,
+    full_name VARCHAR(120) NOT NULL,
+    email VARCHAR(254) NOT NULL,
+    phone VARCHAR(40) NOT NULL,
+    company VARCHAR(150) NOT NULL DEFAULT '',
+    service VARCHAR(40) NOT NULL,
+    budget VARCHAR(120) NOT NULL DEFAULT '',
+    requirements TEXT NOT NULL,
+    attachment_name VARCHAR(240) NULL,
+    attachment MEDIUMBLOB NULL,
+    status VARCHAR(32) NOT NULL DEFAULT 'New',
+    notification VARCHAR(16) NOT NULL DEFAULT 'Pending',
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    INDEX inquiries_status_created (status, created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS request_limits (
+    bucket CHAR(64) PRIMARY KEY,
+    attempts INT UNSIGNED NOT NULL,
+    expires_at INT UNSIGNED NOT NULL,
+    INDEX (expires_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS app_meta (
+    name VARCHAR(50) PRIMARY KEY
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
