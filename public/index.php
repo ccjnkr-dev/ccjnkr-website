@@ -15,11 +15,12 @@ $routes = [
     'services' => 'Our Services',
     'service' => 'Service Details',
     'projects' => 'Projects',
+    'sample-projects' => 'Sample Projects',
     'project' => 'Project Details',
     'contact' => 'Contact Us',
 ];
 $services = in_array($page, ['home', 'services', 'service'], true) ? serviceCatalog() : [];
-$projects = in_array($page, ['home', 'projects', 'project'], true) ? publicProjects() : [];
+$projects = in_array($page, ['home', 'projects', 'sample-projects', 'project'], true) ? publicProjects() : [];
 $slug = textValue($_GET, 'type');
 $service = $services[$slug] ?? null;
 $project = null;
@@ -58,5 +59,5 @@ $confirmation = $page === 'contact' ? flash('inquiry_success') : null;
 session_write_close();
 
 require dirname(__DIR__) . '/app/partials/header.php';
-require dirname(__DIR__) . '/app/pages/' . $page . '.php';
+require dirname(__DIR__) . '/app/pages/' . ($page === 'sample-projects' ? 'projects' : $page) . '.php';
 require dirname(__DIR__) . '/app/partials/footer.php';

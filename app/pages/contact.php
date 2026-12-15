@@ -9,7 +9,10 @@ require dirname(__DIR__) . '/partials/page-intro.php';
             <?php require dirname(__DIR__) . '/partials/contact-details.php'; ?>
         </aside>
         <div>
-            <div class="section-heading"><h2>Request a Quotation</h2><p>Fields marked optional can be left blank.</p></div>
+            <div class="section-heading">
+                <h2>Request a Quotation</h2>
+                <p>Fields marked optional can be left blank.</p>
+            </div>
             <?php if ($confirmation): ?><p class="notice success" role="status" tabindex="-1"><?= e($confirmation) ?></p><?php endif; ?>
             <?php if ($errors): ?><p class="notice error" role="alert" tabindex="-1"><?= e($errors['form'] ?? 'Check the fields below and try again.') ?></p><?php endif; ?>
             <form class="form inquiry-form" method="post" enctype="multipart/form-data" action="<?= e(pageUrl('contact')) ?>#inquiry">
@@ -20,7 +23,7 @@ require dirname(__DIR__) . '/partials/page-intro.php';
                     $optional = in_array($key, ['company', 'budget'], true);
                     $invalid = isset($errors[$key]) ? ' aria-invalid="true" aria-describedby="error-' . $key . '"' : '';
                     $value = $fields[$key] ?? '';
-                    ?>
+                ?>
                     <div class="field <?= $key === 'requirements' ? 'wide' : '' ?>">
                         <label for="<?= e($key) ?>"><?= e($label) ?><?= $optional ? ' <small>(Optional)</small>' : '' ?></label>
                         <?php if ($key === 'service'): ?>
@@ -31,9 +34,19 @@ require dirname(__DIR__) . '/partials/page-intro.php';
                         <?php elseif ($key === 'requirements'): ?>
                             <textarea rows="6" id="requirements" name="requirements" maxlength="<?= e($max) ?>" required<?= $invalid ?>><?= e($value) ?></textarea>
                         <?php else:
-                            $type = match ($key) { 'email' => 'email', 'phone' => 'tel', default => 'text' };
-                            $autocomplete = match ($key) { 'full_name' => 'name', 'email' => 'email', 'phone' => 'tel', 'company' => 'organization', default => 'off' };
-                            ?>
+                            $type = match ($key) {
+                                'email' => 'email',
+                                'phone' => 'tel',
+                                default => 'text'
+                            };
+                            $autocomplete = match ($key) {
+                                'full_name' => 'name',
+                                'email' => 'email',
+                                'phone' => 'tel',
+                                'company' => 'organization',
+                                default => 'off'
+                            };
+                        ?>
                             <input id="<?= e($key) ?>" name="<?= e($key) ?>" type="<?= e($type) ?>" autocomplete="<?= e($autocomplete) ?>" maxlength="<?= e($max) ?>" value="<?= e($value) ?>" <?= $optional ? '' : 'required' ?><?= $invalid ?>>
                         <?php endif; ?>
                         <?php if (isset($errors[$key])): ?><p class="field-error" id="error-<?= e($key) ?>"><?= e($errors[$key]) ?></p><?php endif; ?>

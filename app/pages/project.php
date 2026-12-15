@@ -8,8 +8,8 @@
             <h3>Technologies <?= $project['is_sample'] ? 'Illustrated' : 'Used' ?></h3>
             <p><?= e($project['technologies']) ?></p>
             <div class="actions">
-                <?php if (httpsUrl($project['website'])): ?><a class="button button-primary" href="<?= e($project['website']) ?>">Visit Website <?php icon('external'); ?></a><?php endif; ?>
-                <a class="link-arrow" href="<?= e(pageUrl('projects')) ?>">All Projects <?php icon('arrow'); ?></a>
+                <?php if (httpsUrl($project['website'])): ?><a class="button button-primary" href="<?= e($project['website']) ?>"><?= $project['is_sample'] ? 'View Demo' : 'Visit Website' ?> <?php icon('external'); ?></a><?php endif; ?>
+                <a class="link-arrow" href="<?= e(pageUrl($project['is_sample'] ? 'sample-projects' : 'projects')) ?>"><?= $project['is_sample'] ? 'All Sample Projects' : 'All Completed Projects' ?> <?php icon('arrow'); ?></a>
             </div>
         </div>
         <img class="detail-image" width="1200" height="800" src="<?= e(projectImage($project['image_url'])) ?>" alt="<?= e($project['title']) ?>">

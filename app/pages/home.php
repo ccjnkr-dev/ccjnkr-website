@@ -20,11 +20,11 @@
             <li><a href="#home-services">Services</a></li>
             <li><a href="#home-advantages">Why CCJNKR</a></li>
             <li><a href="#home-projects">Projects</a></li>
+            <li><a href="#home-samples">Sample Projects</a></li>
             <li><a href="#home-founders">Founders</a></li>
             <li><a href="#home-process">Our Process</a></li>
             <li><a href="#home-contact">Get in Touch</a></li>
         </ul>
-        <button class="background-toggle" type="button" hidden>Pause backgrounds</button>
     </div>
 </nav>
 <section class="section home-services motion-section" id="home-services" aria-labelledby="services-heading">
@@ -48,10 +48,18 @@
 </section>
 <section class="section home-portfolio motion-section" id="home-projects" aria-labelledby="projects-heading">
     <div class="container">
-        <div class="section-heading split"><div><p class="eyebrow">Portfolio</p><h2 id="projects-heading">Featured Projects</h2></div><a class="link-arrow" href="<?= e(pageUrl('projects')) ?>">View All Projects <?php icon('arrow'); ?></a></div>
-        <?php $featured = array_slice(array_filter($projects, static fn(array $item): bool => (bool) $item['featured']), 0, 3); ?>
+        <div class="section-heading split"><h2 id="projects-heading">Completed Projects</h2><a class="link-arrow" href="<?= e(pageUrl('projects')) ?>">View Completed Work <?php icon('arrow'); ?></a></div>
+        <?php $featured = array_slice(array_filter($projects, static fn(array $item): bool => $item['featured'] && !$item['is_sample']), 0, 3); ?>
         <?php if ($featured): ?><div class="project-grid featured-projects"><?php foreach ($featured as $item) require dirname(__DIR__) . '/partials/project-card.php'; ?></div>
-        <?php else: ?><p>Featured projects will be shared here.</p><?php endif; ?>
+        <?php else: ?><p>Completed work will be shared here as it becomes available.</p><?php endif; ?>
+    </div>
+</section>
+<section class="section home-samples motion-section" id="home-samples" aria-labelledby="samples-heading">
+    <div class="container">
+        <div class="section-heading split"><div><h2 id="samples-heading">Sample Projects</h2><p>Explore concepts we can build for your business.</p></div><a class="link-arrow" href="<?= e(pageUrl('sample-projects')) ?>">View All Samples <?php icon('arrow'); ?></a></div>
+        <?php $featuredSamples = array_slice(array_reverse(array_filter($projects, static fn(array $item): bool => $item['featured'] && $item['is_sample'])), 0, 3); ?>
+        <?php if ($featuredSamples): ?><div class="project-grid"><?php foreach ($featuredSamples as $item) require dirname(__DIR__) . '/partials/project-card.php'; ?></div>
+        <?php else: ?><p>Sample concepts will be shared here.</p><?php endif; ?>
     </div>
 </section>
 <section class="section home-founders motion-section" id="home-founders" aria-labelledby="founders-heading">

@@ -12,6 +12,7 @@ csrf();
 
 $view = textValue($_GET, 'view') ?: 'dashboard';
 $id = filter_var(textValue($_GET, 'id'), FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) ?: 0;
+$showSamples = textValue($_GET, 'kind') === 'sample';
 $post = $_SERVER['REQUEST_METHOD'] === 'POST';
 $admin = isset($_SESSION['admin_id']) && time() - ($_SESSION['admin_seen'] ?? 0) <= 1800;
 if ($admin) {
@@ -86,10 +87,12 @@ try {
                 session_write_close();
                 downloadAttachment($id);
             case 'projects':
-                $projects = $db->query('SELECT id, title, category, published, featured, is_sample FROM projects ORDER BY id DESC')->fetchAll();
+                $query = $db->prepare('SELECT id, title, category, published, featured FROM projects WHERE is_sample = ? ORDER BY id DESC');
+                $query->execute([(int) $showSamples]);
+                $projects = $query->fetchAll();
                 break;
             case 'project':
-                $project = $id ? findProject($id, false) : [];
+                $project = $id ? findProject($id, false) : ['is_sample' => (int) $showSamples];
                 if ($id && !$project) {
                     $view = 'missing';
                     break;
@@ -101,7 +104,7 @@ try {
                     }
                     $db->prepare('DELETE FROM projects WHERE id = ?')->execute([$id]);
                     flash('success', 'Project deleted.');
-                    redirect(adminUrl('projects'));
+                    redirect(adminUrl('projects', $project['is_sample'] ? ['kind' => 'sample'] : []));
                 }
                 if ($post && textValue($_POST, 'action') === 'save') {
                     [$project, $projectErrors] = saveProject($id);
@@ -143,7 +146,7 @@ if ($view === 'missing') http_response_code(404);
 
 $titles = [
     'login' => 'Administrator Sign In', 'dashboard' => 'Overview', 'inquiries' => 'Inquiries',
-    'inquiry' => 'Inquiry #' . $id, 'projects' => 'Portfolio Projects',
+    'inquiry' => 'Inquiry #' . $id, 'projects' => 'Portfolio',
     'project' => $id ? 'Edit Project' : 'Add Project', 'services' => 'Service Descriptions',
     'missing' => 'Page Not Found', 'unavailable' => 'Administration Unavailable',
 ];

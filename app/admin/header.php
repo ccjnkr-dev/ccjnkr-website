@@ -4,7 +4,7 @@
 <header class="admin-header">
     <div class="admin-bar">
         <div class="admin-brand">
-            <a class="brand" href="<?= e($admin ? adminUrl() : pageUrl()) ?>"><img src="<?= e(assetUrl('logo.png')) ?>" width="522" height="185" alt="CCJNKR IT Solutions"></a>
+            <a class="brand" href="<?= e($admin ? adminUrl() : pageUrl()) ?>"><img src="<?= e(assetUrl('brand-mark.png')) ?>" width="576" height="216" alt="CCJNKR IT Solutions"></a>
             <span>Administration</span>
         </div>
         <a class="admin-public-link" href="<?= e(pageUrl()) ?>">View Website <?php icon('external'); ?></a>

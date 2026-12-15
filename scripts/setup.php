@@ -44,6 +44,17 @@ try {
             $project->execute(array_values($entry));
         }
     }
+    $sampleInit = $db->exec("INSERT IGNORE INTO app_meta (name) VALUES ('additional-sample-concepts')");
+    if ($sampleInit === 1) {
+        $project = $db->prepare(
+            'INSERT INTO projects (title, category, description, details, technologies, image_url, featured, is_sample, published)
+             SELECT ?, ?, ?, ?, ?, ?, ?, 1, 1
+             WHERE NOT EXISTS (SELECT 1 FROM projects WHERE title = ? AND is_sample = 1)'
+        );
+        foreach (ADDITIONAL_SAMPLE_PROJECTS as $entry) {
+            $project->execute([...array_values($entry), $entry['title']]);
+        }
+    }
     $db->commit();
     echo "Database and catalog are ready.\n";
 

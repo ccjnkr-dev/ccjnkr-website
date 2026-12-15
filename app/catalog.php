@@ -112,3 +112,24 @@ const SAMPLE_PROJECTS = [
         'featured' => 1,
     ],
 ];
+
+const ADDITIONAL_SAMPLE_PROJECTS = [
+    [
+        'title' => 'Online Storefront',
+        'category' => 'business-website',
+        'description' => 'A sample shop with a product catalog, product pages, and a checkout flow for a small retailer.',
+        'details' => 'This concept shows how customers could browse products, check availability, add items to their cart, and place an order. Stock tracking and order management can be tailored to the business.',
+        'technologies' => 'PHP, MySQL, JavaScript',
+        'image_url' => 'assets/sample-storefront.webp',
+        'featured' => 1,
+    ],
+    [
+        'title' => 'Appointment Scheduling Portal',
+        'category' => 'web-application',
+        'description' => 'A sample booking portal for a business that offers appointments.',
+        'details' => 'This concept shows how a client business could publish service availability, accept booking requests, and manage appointments through a staff calendar.',
+        'technologies' => 'PHP, MySQL, JavaScript',
+        'image_url' => 'assets/sample-booking.webp',
+        'featured' => 1,
+    ],
+];

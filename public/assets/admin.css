@@ -23,7 +23,6 @@
 }
 .admin-brand { display: flex; align-items: center; gap: .8rem; color: #d4e6f5; font-size: .8rem; font-weight: 650; }
 .admin-brand .brand { width: 144px; }
-.admin-brand img { filter: invert(.92) hue-rotate(180deg) brightness(1.1); }
 .admin-brand > span { display: none; padding-left: .8rem; border-left: 1px solid #587089; }
 .admin-public-link {
     display: inline-flex;

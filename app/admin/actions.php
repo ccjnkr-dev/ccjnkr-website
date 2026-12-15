@@ -84,7 +84,12 @@ function saveProject(int $id): array
     if ($project['website'] && !httpsUrl($project['website'])) {
         $errors[] = 'The live website link must start with https://.';
     }
-    foreach (['is_sample', 'featured', 'published'] as $flag) {
+    $type = textValue($_POST, 'is_sample');
+    if (!in_array($type, ['0', '1'], true)) {
+        $errors[] = 'Choose whether this is completed work or a sample project.';
+    }
+    $project['is_sample'] = (int) $type;
+    foreach (['featured', 'published'] as $flag) {
         $project[$flag] = isset($_POST[$flag]) ? 1 : 0;
     }
     if ($errors) {
@@ -105,5 +110,5 @@ function saveProject(int $id): array
             ->execute($values);
     }
     flash('success', $id ? 'Project updated.' : 'Project added.');
-    redirect(adminUrl('projects'));
+    redirect(adminUrl('projects', $project['is_sample'] ? ['kind' => 'sample'] : []));
 }

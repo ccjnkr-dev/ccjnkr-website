@@ -2,13 +2,14 @@
 <footer class="site-footer">
     <div class="container footer-grid">
         <div>
-            <a class="brand" href="<?= e(pageUrl()) ?>"><img src="<?= e(assetUrl('logo.png')) ?>" alt="CCJNKR IT Solutions" width="522" height="185"></a>
+            <a class="brand" href="<?= e(pageUrl()) ?>"><img src="<?= e(assetUrl('brand-mark.png')) ?>" alt="CCJNKR IT Solutions" width="576" height="216"></a>
             <p>Website development and computer support for small businesses and individuals.</p>
         </div>
         <div><h2>Company</h2>
             <a href="<?= e(pageUrl('about')) ?>">About Us</a>
             <a href="<?= e(pageUrl('organization')) ?>">Our Organization</a>
             <a href="<?= e(pageUrl('projects')) ?>">Projects</a>
+            <a href="<?= e(pageUrl('sample-projects')) ?>">Sample Projects</a>
             <a href="<?= e(pageUrl('contact')) ?>">Contact Us</a>
         </div>
         <div><h2>Services</h2>

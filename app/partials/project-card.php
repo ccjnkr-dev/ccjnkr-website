@@ -6,6 +6,6 @@
         <p class="category"><?= e(PROJECT_CATEGORIES[$item['category']]) ?><?php if ($item['is_sample']): ?><span class="sample-tag">Sample project</span><?php endif; ?></p>
         <h3><?= e($item['title']) ?></h3><p><?= e($item['description']) ?></p>
         <a class="link-arrow" href="<?= e(pageUrl('project', ['id' => $item['id']])) ?>" aria-label="Project details for <?= e($item['title']) ?>">Project Details <?php icon('arrow'); ?></a>
-        <?php if (httpsUrl($item['website'])): ?><a class="link-arrow" href="<?= e($item['website']) ?>">Visit Website <?php icon('external'); ?></a><?php endif; ?>
+        <?php if (httpsUrl($item['website'])): ?><a class="link-arrow" href="<?= e($item['website']) ?>"><?= $item['is_sample'] ? 'View Demo' : 'Visit Website' ?> <?php icon('external'); ?></a><?php endif; ?>
     </div>
 </article>

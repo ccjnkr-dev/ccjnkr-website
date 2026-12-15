@@ -43,6 +43,7 @@ The form accepts PDF, PNG, JPG, and WebP up to 5 MB. In `php.ini`, enable `pdo_m
 ## Site content and version control
 
 - Set the public email, phone, Facebook URL, and service area in `config.local.php`. Blank values display as “To be announced.”
-- Use the **Portfolio** area in administration to replace the labeled samples with approved projects, provide their image paths or HTTPS image URLs, and set their homepage and publication visibility. An optional live URL adds a **Visit Website** link.
+- In **Portfolio**, use **Completed Projects** for work you have delivered and **Sample Projects** for concepts you can build. Each entry can be edited, featured, published, or moved by changing its **Project Type**. An optional HTTPS link appears as **Visit Website** for completed work or **View Demo** for a sample.
+- To add the storefront and scheduling samples to an existing database, run `C:\xampp\php\php.exe scripts\setup.php` from the project directory without an email argument. Setup adds the two samples once and retains existing portfolio entries and admin accounts.
 - Use **Services** in administration to edit the two public service descriptions. Shared navigation and footer files are in `app/partials`, and individual pages are in `app/pages`.
 - Keep `config.local.php` and credentials outside Git. A repository can be connected to GitHub once you have selected your own repository and access settings.

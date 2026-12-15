@@ -2,7 +2,7 @@
 <section class="section motion-section">
     <div class="container">
         <figure class="org-chart" aria-label="CCJNKR IT Solutions and its six founders">
-            <figcaption><img src="<?= e(assetUrl('logo.png')) ?>" width="522" height="185" alt="CCJNKR IT Solutions"></figcaption>
+            <figcaption><img src="<?= e(assetUrl('brand-mark.png')) ?>" width="576" height="216" alt="CCJNKR IT Solutions"></figcaption>
             <?php require dirname(__DIR__) . '/partials/founders.php'; ?>
         </figure>
     </div>

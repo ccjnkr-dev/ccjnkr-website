@@ -1,10 +1,14 @@
-<a class="link-arrow back-link" href="<?= e(adminUrl('projects')) ?>">Back to Portfolio</a>
+<a class="link-arrow back-link" href="<?= e(adminUrl('projects', $project['is_sample'] ? ['kind' => 'sample'] : [])) ?>">Back to Portfolio</a>
 <?php if ($projectErrors): ?><ul class="notice error" role="alert"><?php foreach ($projectErrors as $message): ?><li><?= e($message) ?></li><?php endforeach; ?></ul><?php endif; ?>
-<form class="form panel admin-editor project-editor" method="post" action="<?= e(adminUrl('project', $id ? ['id' => $id] : [])) ?>">
+<form class="form panel admin-editor project-editor" method="post" action="<?= e(adminUrl('project', $id ? ['id' => $id] : ($showSamples ? ['kind' => 'sample'] : []))) ?>">
     <input type="hidden" name="csrf" value="<?= e(csrf()) ?>"><input type="hidden" name="action" value="save">
     <div class="field"><label for="category">Category</label><select id="category" name="category" required>
         <option value="">Choose a category</option>
         <?php foreach (PROJECT_CATEGORIES as $key => $label): ?><option value="<?= e($key) ?>" <?= ($project['category'] ?? '') === $key ? 'selected' : '' ?>><?= e($label) ?></option><?php endforeach; ?>
+    </select></div>
+    <div class="field"><label for="project-type">Project Type</label><select id="project-type" name="is_sample" required>
+        <option value="0" <?= !$project['is_sample'] ? 'selected' : '' ?>>Completed Project</option>
+        <option value="1" <?= $project['is_sample'] ? 'selected' : '' ?>>Sample Project</option>
     </select></div>
     <?php foreach (PROJECT_FIELDS as $key => [$label, $max]): ?>
         <div class="field<?= in_array($key, ['description', 'details', 'technologies'], true) ? ' wide' : '' ?>"><label for="<?= e($key) ?>"><?= e($label) ?><?= $key === 'website' ? ' <small>(Optional)</small>' : '' ?></label>
@@ -18,7 +22,7 @@
     <?php endforeach; ?>
     <fieldset class="checkboxes wide">
         <legend>Publishing</legend>
-        <?php foreach (['is_sample' => 'Label as Sample Project', 'featured' => 'Feature on Homepage', 'published' => 'Publish Project'] as $key => $label): ?>
+        <?php foreach (['featured' => 'Feature on Homepage', 'published' => 'Publish Project'] as $key => $label): ?>
             <label><input type="checkbox" name="<?= e($key) ?>" value="1" <?= !empty($project[$key]) ? 'checked' : '' ?>> <?= e($label) ?></label>
         <?php endforeach; ?>
     </fieldset>

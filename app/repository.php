@@ -22,10 +22,11 @@ function publicProjects(): array
         return db()->query('SELECT * FROM projects WHERE published = 1 ORDER BY featured DESC, id ASC')->fetchAll();
     } catch (PDOException $error) {
         reportError($error);
+        $samples = [...SAMPLE_PROJECTS, ...ADDITIONAL_SAMPLE_PROJECTS];
         return array_map(
             static fn(array $project, int $index): array => $project + ['id' => $index + 1, 'is_sample' => 1, 'website' => ''],
-            SAMPLE_PROJECTS,
-            array_keys(SAMPLE_PROJECTS),
+            $samples,
+            array_keys($samples),
         );
     }
 }

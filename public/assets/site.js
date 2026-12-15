@@ -20,6 +20,7 @@ if (header) {
 
     header.classList.add("enhanced");
     menu.hidden = false;
+    toggle.hidden = false;
     showMenu(false);
     menu.addEventListener("click", () => showMenu(!nav.classList.contains("open")));
     toggle.addEventListener("click", () => showAbout(about.hidden));
@@ -36,9 +37,11 @@ if (header) {
         }
     });
 
-    document.addEventListener("pointerdown", (event) => {
+    function closeAboutOutside(event) {
         if (!event.target.closest(".nav-about")) showAbout(false);
-    });
+    }
+    document.addEventListener("pointerdown", closeAboutOutside);
+    document.addEventListener("focusin", closeAboutOutside);
 }
 
 const homeIndex = document.querySelector(".home-index");
@@ -60,40 +63,13 @@ if (homeIndex) {
 }
 
 const publicPage = document.querySelector(".public-page");
-const backgroundToggle = publicPage?.querySelector(".background-toggle");
-if (backgroundToggle && "IntersectionObserver" in window) {
-    const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
-    const key = "ccjnkr-backgrounds-paused";
-    let paused = false;
-    try {
-        paused = localStorage.getItem(key) === "true";
-    } catch {
-        // The current page still honors the user's choice when storage is unavailable.
-    }
-
-    function updateBackgrounds() {
-        publicPage.toggleAttribute("data-backgrounds-paused", paused);
-        backgroundToggle.hidden = motionPreference.matches;
-        backgroundToggle.textContent = paused ? "Resume backgrounds" : "Pause backgrounds";
-    }
-
+if (publicPage && "IntersectionObserver" in window) {
     const observer = new IntersectionObserver((entries) => {
         for (const entry of entries) {
-            entry.target.toggleAttribute("data-in-view", entry.isIntersecting);
+            entry.target.toggleAttribute("data-motion-visible", entry.isIntersecting);
         }
     });
     publicPage.querySelectorAll(".motion-section").forEach(section => observer.observe(section));
-    updateBackgrounds();
-    motionPreference.addEventListener("change", updateBackgrounds);
-    backgroundToggle.addEventListener("click", () => {
-        paused = !paused;
-        updateBackgrounds();
-        try {
-            localStorage.setItem(key, String(paused));
-        } catch {
-            // A storage restriction does not prevent pausing for this visit.
-        }
-    });
 }
 
 const inquiry = document.querySelector(".inquiry-form");
