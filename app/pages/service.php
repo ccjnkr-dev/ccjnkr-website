@@ -2,7 +2,7 @@
 <section class="section motion-section">
     <div class="container detail-layout">
         <div class="section-heading">
-            <h2>What’s Included</h2>
+            <h2>Services Offered</h2>
             <ul class="feature-list"><?php foreach ($service['features'] as $feature): ?><li><?php icon('check'); ?><?= e($feature) ?></li><?php endforeach; ?></ul>
             <a class="button button-primary" href="<?= e(pageUrl('contact', ['type' => $slug])) ?>#inquiry">Request a Quote <?php icon('arrow'); ?></a>
         </div>

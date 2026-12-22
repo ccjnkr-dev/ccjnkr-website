@@ -55,18 +55,37 @@ function notifyInquiry(PDO $db, int $id): string
             return $current ?: 'Unavailable';
         }
 
-        $to = config()['notification_to'];
-        $from = config()['notification_from'];
+        $c = config();
+        $to = $c['notification_to'];
+        $from = $c['notification_from'];
+        $transport = $c['notification_transport'];
         $state = 'Unconfigured';
         if (filter_var($to, FILTER_VALIDATE_EMAIL) && filter_var($from, FILTER_VALIDATE_EMAIL)) {
+            $subject = 'New CCJNKR inquiry #' . $id;
+            $body = "A new inquiry has been saved. Sign in to the CCJNKR administration dashboard to review inquiry #" . $id . ".";
             try {
-                $sent = @mail(
-                    $to,
-                    'New CCJNKR inquiry #' . $id,
-                    "A new inquiry has been saved. Sign in to the CCJNKR administration dashboard to review inquiry #" . $id . ".",
-                    ['From' => $from, 'Content-Type' => 'text/plain; charset=UTF-8'],
-                );
-                $state = $sent ? 'Sent' : 'Failed';
+                if ($transport === 'mail') {
+                    $sent = @mail($to, $subject, $body, ['From' => $from, 'Content-Type' => 'text/plain; charset=UTF-8']);
+                    $state = $sent ? 'Sent' : 'Failed';
+                } elseif ($transport === 'resend' && $c['resend_api_key'] !== '') {
+                    $key = hash('sha256', $c['db_host'] . ':' . $c['db_name'] . ':' . $id . ':' . $from . ':' . $to);
+                    $request = curl_init('https://api.resend.com/emails');
+                    curl_setopt_array($request, [
+                        CURLOPT_POST => true,
+                        CURLOPT_POSTFIELDS => json_encode(['from' => $from, 'to' => [$to], 'subject' => $subject, 'text' => $body], JSON_THROW_ON_ERROR),
+                        CURLOPT_HTTPHEADER => [
+                            'Authorization: Bearer ' . $c['resend_api_key'],
+                            'Content-Type: application/json',
+                            'Idempotency-Key: ccjnkr-' . $key,
+                        ],
+                        CURLOPT_RETURNTRANSFER => true,
+                        CURLOPT_CONNECTTIMEOUT => 5,
+                        CURLOPT_TIMEOUT => 10,
+                    ]);
+                    $response = curl_exec($request);
+                    $status = curl_getinfo($request, CURLINFO_HTTP_CODE);
+                    $state = $response !== false && $status >= 200 && $status < 300 ? 'Sent' : 'Failed';
+                }
             } catch (Throwable $error) {
                 reportError($error);
                 $state = 'Failed';

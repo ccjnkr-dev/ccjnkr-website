@@ -5,11 +5,10 @@ require dirname(__DIR__) . '/app/bootstrap.php';
 require dirname(__DIR__) . '/app/repository.php';
 require dirname(__DIR__) . '/app/inquiry.php';
 
-startWeb();
-
 $page = textValue($_GET, 'page') ?: 'home';
+startWeb($page === 'contact');
 $routes = [
-    'home' => 'Technology Solutions',
+    'home' => 'Website Development and IT Support',
     'about' => 'About Us',
     'organization' => 'Our Organization',
     'services' => 'Our Services',
@@ -56,7 +55,7 @@ if ($page === 'contact') {
     }
 }
 $confirmation = $page === 'contact' ? flash('inquiry_success') : null;
-session_write_close();
+if (session_status() === PHP_SESSION_ACTIVE) session_write_close();
 
 require dirname(__DIR__) . '/app/partials/header.php';
 require dirname(__DIR__) . '/app/pages/' . ($page === 'sample-projects' ? 'projects' : $page) . '.php';

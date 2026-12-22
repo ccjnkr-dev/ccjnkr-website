@@ -5,7 +5,7 @@
             <p class="eyebrow"><?= e(PROJECT_CATEGORIES[$project['category']]) ?><?= $project['is_sample'] ? ' · Sample project' : '' ?></p>
             <h2>Project Details</h2>
             <p class="preserve-lines"><?= e($project['details']) ?></p>
-            <h3>Technologies <?= $project['is_sample'] ? 'Illustrated' : 'Used' ?></h3>
+            <h3><?= $project['is_sample'] ? 'Example Technologies' : 'Technologies Used' ?></h3>
             <p><?= e($project['technologies']) ?></p>
             <div class="actions">
                 <?php if (httpsUrl($project['website'])): ?><a class="button button-primary" href="<?= e($project['website']) ?>"><?= $project['is_sample'] ? 'View Demo' : 'Visit Website' ?> <?php icon('external'); ?></a><?php endif; ?>

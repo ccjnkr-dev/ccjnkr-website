@@ -20,18 +20,44 @@ function config(): array
     return $config;
 }
 
+function connectDatabase(?string $name): PDO
+{
+    $c = config();
+    $options = [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_EMULATE_PREPARES => false,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        PDO::ATTR_TIMEOUT => 5,
+    ];
+    $certificate = null;
+    $ca = $c['db_ssl_ca'];
+    if ($c['db_ssl_ca_pem'] !== '') {
+        $certificate = tempnam(sys_get_temp_dir(), 'ccjnkr-ca-');
+        if ($certificate === false) throw new RuntimeException('Could not prepare the database certificate.');
+        if (file_put_contents($certificate, $c['db_ssl_ca_pem']) === false) {
+            unlink($certificate);
+            throw new RuntimeException('Could not write the database certificate.');
+        }
+        $ca = $certificate;
+    }
+    if ($ca !== '') {
+        $sslCa = defined('Pdo\\Mysql::ATTR_SSL_CA') ? constant('Pdo\\Mysql::ATTR_SSL_CA') : PDO::MYSQL_ATTR_SSL_CA;
+        $sslVerify = defined('Pdo\\Mysql::ATTR_SSL_VERIFY_SERVER_CERT') ? constant('Pdo\\Mysql::ATTR_SSL_VERIFY_SERVER_CERT') : PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT;
+        $options[$sslCa] = $ca;
+        $options[$sslVerify] = true;
+    }
+    $database = $name !== null ? ';dbname=' . $name : '';
+    try {
+        return new PDO("mysql:host={$c['db_host']};port={$c['db_port']};charset=utf8mb4" . $database, $c['db_user'], $c['db_password'], $options);
+    } finally {
+        if ($certificate !== null) unlink($certificate);
+    }
+}
+
 function db(): PDO
 {
     static $connection;
-    if ($connection === null) {
-        $c = config();
-        $connection = new PDO(
-            "mysql:host={$c['db_host']};port={$c['db_port']};dbname={$c['db_name']};charset=utf8mb4",
-            $c['db_user'], $c['db_password'],
-            [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_EMULATE_PREPARES => false, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC],
-        );
-    }
-    return $connection;
+    return $connection ??= connectDatabase(config()['db_name']);
 }
 
 function e(string|int|null $value): string
@@ -82,6 +108,17 @@ function httpsUrl(string $value): bool
     return filter_var($value, FILTER_VALIDATE_URL) !== false && strtolower((string) parse_url($value, PHP_URL_SCHEME)) === 'https';
 }
 
+function facebookProfileUrl(string $value): bool
+{
+    if (!httpsUrl($value)) return false;
+
+    $parts = parse_url($value);
+    return in_array(strtolower($parts['host'] ?? ''), ['facebook.com', 'www.facebook.com', 'm.facebook.com'], true)
+        && !isset($parts['user']) && !isset($parts['pass'])
+        && ($parts['port'] ?? 443) === 443
+        && trim($parts['path'] ?? '', '/') !== '';
+}
+
 function imagePath(string $value): bool
 {
     return preg_match('~^assets/[a-zA-Z0-9_-][a-zA-Z0-9_.-]*\.(?:webp|png|jpe?g)$~iD', $value) === 1;
@@ -92,20 +129,40 @@ function projectImage(string $value): string
     return imagePath($value) ? site($value) : (httpsUrl($value) ? $value : site('assets/web-development.webp'));
 }
 
-function startWeb(): void
+function startWeb(bool $needsSession = true): void
 {
     header('X-Content-Type-Options: nosniff');
     header('Referrer-Policy: strict-origin-when-cross-origin');
     header('X-Frame-Options: DENY');
+    if (!$needsSession) return;
+
+    $c = config();
     ini_set('session.use_strict_mode', '1');
+    ini_set('session.use_only_cookies', '1');
     session_name('ccjnkr_session');
     session_set_cookie_params([
         'path' => site(''),
-        'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+        'secure' => filter_var($c['force_https'], FILTER_VALIDATE_BOOLEAN) || (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off'),
         'httponly' => true,
         'samesite' => 'Lax',
     ]);
-    session_start();
+    try {
+        if ($c['session_driver'] === 'database') {
+            require_once __DIR__ . '/session.php';
+            ini_set('session.gc_maxlifetime', '3600');
+            ini_set('session.gc_probability', '1');
+            ini_set('session.gc_divisor', '100');
+            session_set_save_handler(new DatabaseSessionHandler(db(), 3600), true);
+        }
+        if (!session_start()) throw new RuntimeException('Session initialization failed.');
+    } catch (Throwable $error) {
+        reportError($error);
+        http_response_code(503);
+        header('Cache-Control: no-store');
+        header('Content-Type: text/plain; charset=UTF-8');
+        echo 'This service is temporarily unavailable. Please try again shortly.';
+        exit;
+    }
 }
 
 function csrf(): string
@@ -142,7 +199,12 @@ function reportError(Throwable $error): void
 
 function allowRequest(PDO $db, string $area, int $maxAttempts, int $seconds): bool
 {
-    $bucket = hash('sha256', $area . ':' . ($_SERVER['REMOTE_ADDR'] ?? 'local'));
+    $address = $_SERVER['REMOTE_ADDR'] ?? 'local';
+    if (filter_var(config()['trust_vercel_proxy'], FILTER_VALIDATE_BOOLEAN)) {
+        $forwarded = $_SERVER['HTTP_X_VERCEL_FORWARDED_FOR'] ?? '';
+        if (filter_var($forwarded, FILTER_VALIDATE_IP)) $address = $forwarded;
+    }
+    $bucket = hash('sha256', $area . ':' . $address);
     $db->prepare('DELETE FROM request_limits WHERE expires_at <= UNIX_TIMESTAMP()')->execute();
     $query = $db->prepare('INSERT INTO request_limits (bucket, attempts, expires_at) VALUES (?, 1, UNIX_TIMESTAMP() + ?) ON DUPLICATE KEY UPDATE attempts = attempts + 1');
     $query->execute([$bucket, $seconds]);
@@ -159,7 +221,7 @@ function icon(string $name): void
         'arrow' => '<path d="M4 12h15m-6-6 6 6-6 6"/>',
         'external' => '<path d="M7 17 17 7M7 7h10v10"/>',
         'check' => '<path d="m5 12 4 4L19 6"/>',
-        'menu' => '<path d="M4 6h16M4 12h16M4 18h16"/>',
+        'menu' => '<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>',
         'dashboard' => '<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>',
         'inbox' => '<path d="M5 5h14l2 9v5H3v-5l2-9Z"/><path d="M3 14h6l1 2h4l1-2h6"/>',
         'sliders' => '<path d="M5 6h14M5 12h14M5 18h14M9 3v6m6 0v6m-5 0v6"/>',

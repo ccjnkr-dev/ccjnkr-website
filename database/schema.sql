@@ -29,6 +29,7 @@ CREATE TABLE IF NOT EXISTS inquiries (
     full_name VARCHAR(120) NOT NULL,
     email VARCHAR(254) NOT NULL,
     phone VARCHAR(40) NOT NULL,
+    facebook_url VARCHAR(500) NULL,
     company VARCHAR(150) NOT NULL DEFAULT '',
     service VARCHAR(40) NOT NULL,
     budget VARCHAR(120) NOT NULL DEFAULT '',
@@ -50,4 +51,11 @@ CREATE TABLE IF NOT EXISTS request_limits (
 
 CREATE TABLE IF NOT EXISTS app_meta (
     name VARCHAR(50) PRIMARY KEY
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS web_sessions (
+    id VARCHAR(256) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
+    data MEDIUMBLOB NOT NULL,
+    expires_at INT UNSIGNED NOT NULL,
+    INDEX (expires_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

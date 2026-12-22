@@ -30,7 +30,7 @@ function signIn(): void
 
 function inquiryRow(int $id): ?array
 {
-    $query = db()->prepare('SELECT id, full_name, email, phone, company, service, budget, requirements,
+    $query = db()->prepare('SELECT id, full_name, email, phone, facebook_url, company, service, budget, requirements,
         attachment_name, status, notification, created_at FROM inquiries WHERE id = ?');
     $query->execute([$id]);
     return $query->fetch() ?: null;

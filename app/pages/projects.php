@@ -1,8 +1,8 @@
 <?php
 $samples = $page === 'sample-projects';
 $intro = $samples
-    ? 'Explore website and system concepts we can develop for your business.'
-    : 'Explore completed websites, systems, and IT work delivered by CCJNKR.';
+    ? 'Examples of websites, business systems and computer support services we can provide.'
+    : 'Websites, systems and computer support work completed by CCJNKR.';
 require dirname(__DIR__) . '/partials/page-intro.php';
 $filter = isset(PROJECT_CATEGORIES[$slug]) ? $slug : '';
 $visibleProjects = array_filter($projects, static fn(array $item): bool =>
@@ -22,7 +22,7 @@ $visibleProjects = array_filter($projects, static fn(array $item): bool =>
         </nav><?php endif; ?>
         <?php if ($visibleProjects): ?><div class="project-grid"><?php foreach ($visibleProjects as $item) require dirname(__DIR__) . '/partials/project-card.php'; ?></div>
         <?php elseif ($filter): ?><p>No projects are listed in this category yet.</p>
-        <?php elseif ($samples): ?><p>Sample projects will be added here.</p>
-        <?php else: ?><p>Completed projects will be added here. See what we can build in <a class="link-arrow" href="<?= e(pageUrl('sample-projects')) ?>">Sample Projects</a>.</p><?php endif; ?>
+        <?php elseif ($samples): ?><p>No sample projects listed yet.</p>
+        <?php else: ?><p>No completed projects listed yet. Browse our <a class="link-arrow" href="<?= e(pageUrl('sample-projects')) ?>">Sample Projects</a>.</p><?php endif; ?>
     </div>
 </section>

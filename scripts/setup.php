@@ -20,7 +20,7 @@ try {
         if (($error->errorInfo[1] ?? null) !== 1049) {
             throw $error;
         }
-        $server = new PDO("mysql:host={$c['db_host']};port={$c['db_port']};charset=utf8mb4", $c['db_user'], $c['db_password']);
+        $server = connectDatabase(null);
         $server->exec('CREATE DATABASE IF NOT EXISTS `' . $c['db_name'] . '` CHARACTER SET utf8mb4');
         $db = db();
     }
@@ -29,6 +29,16 @@ try {
     foreach (explode(';', $schema) as $sql) {
         if (trim($sql) !== '') {
             $db->exec($sql);
+        }
+    }
+
+    $columns = $db->query("SELECT COUNT(*) FROM information_schema.COLUMNS
+        WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'inquiries' AND COLUMN_NAME = 'facebook_url'");
+    if (!(int) $columns->fetchColumn()) {
+        try {
+            $db->exec('ALTER TABLE inquiries ADD COLUMN facebook_url VARCHAR(500) NULL AFTER phone');
+        } catch (PDOException $error) {
+            if (($error->errorInfo[1] ?? null) !== 1060) throw $error;
         }
     }
 
@@ -53,6 +63,59 @@ try {
         );
         foreach (ADDITIONAL_SAMPLE_PROJECTS as $entry) {
             $project->execute([...array_values($entry), $entry['title']]);
+        }
+    }
+    $copyRefresh = $db->exec("INSERT IGNORE INTO app_meta (name) VALUES ('plain-language-catalog')");
+    if ($copyRefresh === 1) {
+        // Update only the original seed copy, preserving changes made in administration.
+        $oldServices = [
+            'website-development' => 'Launch a website that explains what you do, helps customers reach you, and supports the way you work.',
+            'it-support' => 'Get practical help with computer problems, component upgrades, and software setup for work or personal use.',
+        ];
+        $updateService = $db->prepare('UPDATE services SET description = ? WHERE slug = ? AND BINARY description = ?');
+        foreach ($oldServices as $slug => $description) {
+            $updateService->execute([SERVICES[$slug]['description'], $slug, $description]);
+        }
+
+        $oldProjects = [
+            'Small Business Website' => [
+                'description' => 'A concept for a small business site with service pages and customer inquiries.',
+                'details' => 'This sample illustrates a responsive homepage, a service catalog, and a contact form that gives visitors a clear next step.',
+            ],
+            'Service Request Portal' => [
+                'description' => 'A web application concept for submitting and tracking service requests.',
+                'details' => 'This sample illustrates an inquiry workflow with customer-facing forms and an internal queue for managing requests.',
+            ],
+            'Inventory Management System' => [
+                'description' => 'A system concept for tracking stock levels, item records, and changes.',
+                'details' => 'This sample illustrates an internal dashboard that groups inventory records, tracks updates, and highlights items with low stock.',
+            ],
+            'Workstation Diagnostics and Upgrade' => [
+                'description' => 'An example of how we diagnose computer problems and plan an upgrade.',
+                'details' => 'This sample outlines a typical engagement, including component checks, evaluation of upgrade options, installation, and testing.',
+            ],
+            'Online Storefront' => [
+                'description' => 'A sample shop with a product catalog, product pages, and a checkout flow for a small retailer.',
+                'details' => 'This concept shows how customers could browse products, check availability, add items to their cart, and place an order. Stock tracking and order management can be tailored to the business.',
+            ],
+            'Appointment Scheduling Portal' => [
+                'description' => 'A sample booking portal for a business that offers appointments.',
+                'details' => 'This concept shows how a client business could publish service availability, accept booking requests, and manage appointments through a staff calendar.',
+            ],
+        ];
+        $updateProject = $db->prepare('UPDATE projects SET
+            description = CASE WHEN BINARY description = ? THEN ? ELSE description END,
+            details = CASE WHEN BINARY details = ? THEN ? ELSE details END
+            WHERE is_sample = 1 AND title = ? AND category = ?');
+        foreach ([...SAMPLE_PROJECTS, ...ADDITIONAL_SAMPLE_PROJECTS] as $entry) {
+            if (!isset($oldProjects[$entry['title']])) {
+                continue;
+            }
+            $old = $oldProjects[$entry['title']];
+            $updateProject->execute([
+                $old['description'], $entry['description'], $old['details'], $entry['details'],
+                $entry['title'], $entry['category'],
+            ]);
         }
     }
     $db->commit();

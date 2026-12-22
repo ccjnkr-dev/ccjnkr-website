@@ -1,6 +1,9 @@
 <?php $total = array_sum($stats); ?>
 <section class="admin-summary" aria-label="Inquiry summary">
-    <div><p>Total Inquiries</p><strong><?= e($total) ?></strong></div>
+    <div>
+        <p>Total Inquiries</p>
+        <strong><span class="visually-hidden"><?= e($total) ?></span><span data-count-up aria-hidden="true"><?= e($total) ?></span></strong>
+    </div>
     <?php if ($total): ?>
         <div class="admin-summary-chart" aria-hidden="true">
             <?php foreach (STATUSES as $status): ?>

@@ -2,8 +2,16 @@
 declare(strict_types=1);
 
 const FOUNDERS = [
-    'Albert Kent Parantar', 'Ralph Ian Noynay', 'Charles Tayco',
-    'Cyrus Kent Degamo', 'Nathaniel Padillo', 'John Rafhael Malicay',
+    'Albert Kent Parantar' => ['role' => 'Founder'],
+    'Ralph Ian Noynay' => ['role' => 'Co-Founder'],
+    'Charles Tayco' => ['role' => 'Co-Founder'],
+    'Cyrus Kent Degamo' => [
+        'role' => 'Co-Founder',
+        'linkedin' => 'https://www.linkedin.com/in/cyrus-degamo-b2687a402/',
+        'photo' => 'cyrus-kent-degamo.webp',
+    ],
+    'Nathaniel Padillo' => ['role' => 'Co-Founder'],
+    'John Rafhael Malicay' => ['role' => 'Co-Founder'],
 ];
 
 const SERVICES = [
@@ -12,16 +20,16 @@ const SERVICES = [
         'icon' => 'web',
         'image' => 'web-development.webp',
         'image_alt' => 'Website layouts displayed on a laptop and phone',
-        'description' => 'Launch a website that explains what you do, helps customers reach you, and supports the way you work.',
+        'description' => 'We build and maintain business websites, online stores, booking systems and custom web applications.',
         'features' => [
             'Business Website Development', 'E-commerce Website Development',
             'Custom Web Applications', 'Online Systems Development',
             'Appointment and Booking System Development', 'Website Maintenance',
         ],
         'benefits' => [
-            'Give customers a clear place to learn about your business and take the next step.',
-            'Support day-to-day work with features built around your processes.',
-            'Give visitors a consistent experience on phones, tablets, and desktops.',
+            'Help customers find your services and contact details online.',
+            'Build online tools around the way your business handles bookings, orders and inquiries.',
+            'Give visitors a website they can use on phones, tablets and computers.',
         ],
     ],
     'it-support' => [
@@ -29,16 +37,16 @@ const SERVICES = [
         'icon' => 'support',
         'image' => 'it-support.webp',
         'image_alt' => 'Hands working on a desktop computer at a technical workbench',
-        'description' => 'Get practical help with computer problems, component upgrades, and software setup for work or personal use.',
+        'description' => 'We troubleshoot computer problems, upgrade hardware, install software and operating systems, and maintain computers.',
         'features' => [
             'Computer Troubleshooting', 'Hardware Installation and Upgrades',
             'Software Installation', 'Operating System Installation',
             'Computer Maintenance', 'Technical Support',
         ],
         'benefits' => [
-            'Understand what is causing a problem and what it takes to fix it.',
-            'Select upgrades and software that fit how you actually use your computer.',
-            'Keep your equipment ready for everyday work.',
+            'Find out what is causing a computer problem and what it takes to fix it.',
+            'Choose hardware upgrades and software that suit how you use your computer.',
+            'Keep your computers running reliably with regular maintenance.',
         ],
     ],
 ];
@@ -50,19 +58,19 @@ const INQUIRY_SERVICES = [
 ];
 
 const ADVANTAGES = [
-    'Affordable IT Solutions' => 'Understand the scope and estimated cost before work begins.',
-    'Customer-Focused Services' => 'Discuss priorities in plain language and choose what fits.',
-    'Customized Technology Solutions' => 'Build around your workflow, goals, and budget.',
-    'Reliable Technical Assistance' => 'Get practical help diagnosing and resolving computer issues.',
-    'Professional Project Delivery' => 'Review the work and agree on what is ready at handover.',
+    'Upfront Estimates' => 'We explain the work involved and the estimated cost before we start.',
+    'Clear Advice' => 'Ask questions about your website, software or hardware and get explanations in plain language.',
+    'Planning Around Your Budget' => 'We plan your website or computer upgrade around your requirements and budget.',
+    'Diagnosis Before Upgrades' => 'We check hardware and software to identify problems before recommending changes.',
+    'Review Before Handover' => 'We test the work and review what is ready to deliver with you.',
 ];
 
 const PROCESS = [
-    'Client Inquiry' => 'Tell us what you need and share any requirements you have.',
-    'Consultation' => 'We discuss your needs and expectations.',
-    'Planning and Quotation' => 'We prepare the proposed solution and estimated cost.',
-    'Implementation' => 'We develop or provide the requested service.',
-    'Testing and Delivery' => 'We review the completed work and deliver your solution.',
+    'Inquiry' => 'Tell us about the site you want to build or the computer issue you need help with.',
+    'Consultation' => 'We discuss what your project needs and answer your questions.',
+    'Planning and Quote' => 'You receive an outline of the work and an estimated cost.',
+    'Implementation' => 'Once we agree on the work, we start building or troubleshooting.',
+    'Testing and Delivery' => 'Before handover, we test the website or computer and review the results with you.',
 ];
 
 const STATUSES = ['New', 'Reviewing', 'Quotation Sent', 'Accepted', 'Rejected', 'Completed'];
@@ -78,8 +86,8 @@ const SAMPLE_PROJECTS = [
     [
         'title' => 'Small Business Website',
         'category' => 'business-website',
-        'description' => 'A concept for a small business site with service pages and customer inquiries.',
-        'details' => 'This sample illustrates a responsive homepage, a service catalog, and a contact form that gives visitors a clear next step.',
+        'description' => 'A small business website with service pages and a contact form.',
+        'details' => 'Visitors could browse a homepage and service catalog on a phone or desktop, then send an inquiry using the contact form.',
         'technologies' => 'HTML, CSS, JavaScript',
         'image_url' => 'assets/web-development.webp',
         'featured' => 1,
@@ -87,8 +95,8 @@ const SAMPLE_PROJECTS = [
     [
         'title' => 'Service Request Portal',
         'category' => 'web-application',
-        'description' => 'A web application concept for submitting and tracking service requests.',
-        'details' => 'This sample illustrates an inquiry workflow with customer-facing forms and an internal queue for managing requests.',
+        'description' => 'An online portal for customers to submit service requests and track their status.',
+        'details' => 'Customers could send their requests through a web form. Staff could review and manage them from an internal queue.',
         'technologies' => 'PHP, MySQL, JavaScript',
         'image_url' => 'assets/technology-hero.webp',
         'featured' => 1,
@@ -96,8 +104,8 @@ const SAMPLE_PROJECTS = [
     [
         'title' => 'Inventory Management System',
         'category' => 'custom-system',
-        'description' => 'A system concept for tracking stock levels, item records, and changes.',
-        'details' => 'This sample illustrates an internal dashboard that groups inventory records, tracks updates, and highlights items with low stock.',
+        'description' => 'An inventory system for tracking products, stock levels and changes.',
+        'details' => 'Staff could manage item records, track stock changes and see which products are running low through a dashboard.',
         'technologies' => 'PHP, MySQL',
         'image_url' => 'assets/web-development.webp',
         'featured' => 0,
@@ -105,8 +113,8 @@ const SAMPLE_PROJECTS = [
     [
         'title' => 'Workstation Diagnostics and Upgrade',
         'category' => 'it-support',
-        'description' => 'An example of how we diagnose computer problems and plan an upgrade.',
-        'details' => 'This sample outlines a typical engagement, including component checks, evaluation of upgrade options, installation, and testing.',
+        'description' => 'Example of a computer diagnostic and hardware upgrade.',
+        'details' => 'We would check the computer’s components, review suitable upgrade options, install the agreed hardware and test the computer.',
         'technologies' => 'PC hardware, storage diagnostics, operating system tools',
         'image_url' => 'assets/it-support.webp',
         'featured' => 1,
@@ -117,8 +125,8 @@ const ADDITIONAL_SAMPLE_PROJECTS = [
     [
         'title' => 'Online Storefront',
         'category' => 'business-website',
-        'description' => 'A sample shop with a product catalog, product pages, and a checkout flow for a small retailer.',
-        'details' => 'This concept shows how customers could browse products, check availability, add items to their cart, and place an order. Stock tracking and order management can be tailored to the business.',
+        'description' => 'An online shop with product pages, a shopping cart and checkout for a small retailer.',
+        'details' => 'Customers could browse the catalog, check availability and place orders. Stock tracking and order management could be built around the retailer’s process.',
         'technologies' => 'PHP, MySQL, JavaScript',
         'image_url' => 'assets/sample-storefront.webp',
         'featured' => 1,
@@ -126,8 +134,8 @@ const ADDITIONAL_SAMPLE_PROJECTS = [
     [
         'title' => 'Appointment Scheduling Portal',
         'category' => 'web-application',
-        'description' => 'A sample booking portal for a business that offers appointments.',
-        'details' => 'This concept shows how a client business could publish service availability, accept booking requests, and manage appointments through a staff calendar.',
+        'description' => 'A booking website where customers can request appointments.',
+        'details' => 'The business could publish available appointment times and accept bookings online. Staff could then manage appointments through a calendar.',
         'technologies' => 'PHP, MySQL, JavaScript',
         'image_url' => 'assets/sample-booking.webp',
         'featured' => 1,

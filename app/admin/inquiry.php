@@ -5,9 +5,12 @@
             <div><dt>Full name</dt><dd><?= e($inquiry['full_name']) ?></dd></div>
             <div><dt>Email address</dt><dd><a href="mailto:<?= e($inquiry['email']) ?>"><?= e($inquiry['email']) ?></a></dd></div>
             <div><dt>Contact number</dt><dd><a href="tel:<?= e(preg_replace('/[^+\d]/', '', $inquiry['phone'])) ?>"><?= e($inquiry['phone']) ?></a></dd></div>
-            <div><dt>Company</dt><dd><?= e($inquiry['company'] ?: '—') ?></dd></div>
+            <?php if (facebookProfileUrl($inquiry['facebook_url'] ?? '')): ?>
+                <div><dt>Facebook</dt><dd><a href="<?= e($inquiry['facebook_url']) ?>" rel="noreferrer">Open Facebook profile <?php icon('external'); ?></a></dd></div>
+            <?php endif; ?>
+            <?php if ($inquiry['company'] !== ''): ?><div><dt>Company</dt><dd><?= e($inquiry['company']) ?></dd></div><?php endif; ?>
             <div><dt>Service</dt><dd><?= e(INQUIRY_SERVICES[$inquiry['service']]) ?></dd></div>
-            <div><dt>Budget</dt><dd><?= e($inquiry['budget'] ?: '—') ?></dd></div>
+            <?php if ($inquiry['budget'] !== ''): ?><div><dt>Budget</dt><dd><?= e($inquiry['budget']) ?></dd></div><?php endif; ?>
             <div><dt>Received</dt><dd><?= e($inquiry['created_at']) ?></dd></div>
             <div class="wide inquiry-requirements"><dt>Requirements</dt><dd class="preserve-lines"><?= e($inquiry['requirements']) ?></dd></div>
             <?php if ($inquiry['attachment_name']): ?><div class="wide"><dt>Attachment</dt><dd><a class="attachment-link" href="<?= e(adminUrl('attachment', ['id' => $id])) ?>"><?php icon('download'); ?><?= e($inquiry['attachment_name']) ?></a></dd></div><?php endif; ?>

@@ -1,13 +1,11 @@
 <?php require __DIR__ . '/head.php'; ?>
-<body>
+<body class="public-site">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header site-header-public">
     <div class="container nav-inner">
-        <a class="brand" href="<?= e(pageUrl()) ?>">
-            <picture>
-                <source type="image/webp" media="(prefers-reduced-motion: no-preference)" srcset="<?= e(assetUrl('brand-loop.webp')) ?>">
-                <img src="<?= e(assetUrl('brand-mark.png')) ?>" alt="CCJNKR IT Solutions" width="576" height="216">
-            </picture>
+        <a class="brand brand-lockup" href="<?= e(pageUrl()) ?>">
+            <img src="<?= e(assetUrl('webpage-logo.png')) ?>" alt="" width="160" height="160">
+            <span>CCJNKR <small>IT Solutions</small></span>
         </a>
         <button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation" hidden><?php icon('menu'); ?> Menu</button>
         <nav class="navigation" id="navigation" aria-label="Main navigation">
@@ -18,10 +16,10 @@
                 <button type="button" class="about-toggle<?= in_array($page, ['about', 'organization'], true) ? ' section-current' : '' ?>" aria-expanded="false" aria-controls="about-menu" hidden>About Us <span aria-hidden="true"></span></button>
                 <div class="about-menu" id="about-menu">
                     <a href="<?= e(pageUrl('about')) ?>" <?= $page === 'about' ? 'aria-current="page"' : '' ?>>
-                        <span><strong>About Us</strong><small>Our company and what we stand for</small></span><?php icon('arrow'); ?>
+                        <span><strong>About Us</strong><small>Company background, mission and values</small></span><?php icon('arrow'); ?>
                     </a>
                     <a href="<?= e(pageUrl('organization')) ?>" <?= $page === 'organization' ? 'aria-current="page"' : '' ?>>
-                        <span><strong>Our Organization</strong><small>Meet the six founders</small></span><?php icon('arrow'); ?>
+                        <span><strong>Our Organization</strong><small>Founder and co-founders</small></span><?php icon('arrow'); ?>
                     </a>
                 </div>
             </div>
