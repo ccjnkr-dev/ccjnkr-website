@@ -26,7 +26,7 @@
 </section>
 <section class="section section-light motion-section">
     <div class="container founder-layout">
-        <div class="section-heading"><h2>Meet Our Founders</h2><a class="link-arrow" href="<?= e(pageUrl('organization')) ?>">View Our Organization <?php icon('arrow'); ?></a></div>
+        <div class="section-heading"><h2>Meet Our Founders</h2><a class="link-arrow" href="<?= e(pageUrl('organization')) ?>">View Our Organization <?php arrowRelay(); ?></a></div>
         <?php require dirname(__DIR__) . '/partials/founders.php'; ?>
     </div>
 </section>

@@ -2,19 +2,21 @@
     <div class="container hero-layout">
         <div class="hero-copy">
             <h1 id="home-heading">Website development <span>and IT support</span></h1>
-            <p>We build websites, online stores and booking systems for small businesses. We also troubleshoot computers for home and work.</p>
+            <p>We build websites, online stores and booking systems, and troubleshoot computers for businesses and individuals.</p>
             <div class="actions">
-                <a class="button button-primary" href="<?= e(pageUrl('services')) ?>" data-magnetic-button><span>View Services <?php icon('arrow'); ?></span></a>
-                <a class="button button-outline" href="<?= e(pageUrl('contact')) ?>#inquiry">Request a Quote</a>
+                <a class="button button-primary hero-quote" href="<?= e(pageUrl('contact')) ?>#inquiry" data-magnetic-button><span>Request a Quote <?php arrowRelay(); ?></span></a>
             </div>
         </div>
         <div class="hero-visual">
-            <div class="hero-frame" aria-hidden="true">
-                <video muted loop playsinline preload="none" poster="<?= e(assetUrl('hero-video-poster.webp')) ?>">
+            <div class="hero-frame">
+                <img src="<?= e(assetUrl('hero-workbench.webp')) ?>" alt="Illustration of a website on a laptop beside an open desktop computer" width="1440" height="900" fetchpriority="high">
+            </div>
+            <div class="hero-brand-motion">
+                <video aria-hidden="true" muted loop playsinline preload="none" poster="<?= e(assetUrl('hero-video-poster.webp')) ?>">
                     <source src="<?= e(assetUrl('hero-video.mp4')) ?>" type="video/mp4">
                 </video>
+                <button class="hero-playback" type="button" hidden>Pause animation</button>
             </div>
-            <button class="hero-playback" type="button" hidden>Pause animation</button>
         </div>
     </div>
 </section>
@@ -52,7 +54,7 @@
 </section>
 <section class="section home-portfolio motion-section" id="home-projects" aria-labelledby="projects-heading">
     <div class="container">
-        <div class="section-heading split"><h2 id="projects-heading">Completed Projects</h2><a class="link-arrow" href="<?= e(pageUrl('projects')) ?>">View Completed Work <?php icon('arrow'); ?></a></div>
+        <div class="section-heading split"><h2 id="projects-heading">Completed Projects</h2><a class="link-arrow" href="<?= e(pageUrl('projects')) ?>">View Completed Work <?php arrowRelay(); ?></a></div>
         <?php $featured = array_slice(array_filter($projects, static fn(array $item): bool => $item['featured'] && !$item['is_sample']), 0, 3); ?>
         <?php if ($featured): ?><div class="project-grid featured-projects"><?php foreach ($featured as $item) require dirname(__DIR__) . '/partials/project-card.php'; ?></div>
         <?php else: ?><p class="portfolio-empty">No completed projects listed yet. <a href="<?= e(pageUrl('sample-projects')) ?>">Browse our sample projects.</a></p><?php endif; ?>
@@ -60,7 +62,7 @@
 </section>
 <section class="section home-samples motion-section" id="home-samples" aria-labelledby="samples-heading">
     <div class="container">
-        <div class="section-heading split"><div><h2 id="samples-heading">Sample Projects</h2><p>See examples of business websites, online systems and computer support work.</p></div><a class="link-arrow" href="<?= e(pageUrl('sample-projects')) ?>">View All Samples <?php icon('arrow'); ?></a></div>
+        <div class="section-heading split"><h2 id="samples-heading">Sample Projects</h2><a class="link-arrow" href="<?= e(pageUrl('sample-projects')) ?>">View All Samples <?php arrowRelay(); ?></a></div>
         <?php $featuredSamples = array_slice(array_reverse(array_filter($projects, static fn(array $item): bool => $item['featured'] && $item['is_sample'])), 0, 3); ?>
         <?php if ($featuredSamples): ?><div class="project-grid featured-projects"><?php foreach ($featuredSamples as $item) require dirname(__DIR__) . '/partials/project-card.php'; ?></div>
         <?php else: ?><p>No sample projects listed yet.</p><?php endif; ?>
@@ -68,7 +70,7 @@
 </section>
 <section class="section home-founders motion-section" id="home-founders" aria-labelledby="founders-heading">
     <div class="container founder-layout">
-        <div class="section-heading"><h2 id="founders-heading">Meet Our Founders</h2><a class="link-arrow" href="<?= e(pageUrl('organization')) ?>">Our Organization <?php icon('arrow'); ?></a></div>
+        <div class="section-heading"><h2 id="founders-heading">Meet Our Founders</h2><a class="link-arrow" href="<?= e(pageUrl('organization')) ?>">Our Organization <?php arrowRelay(); ?></a></div>
         <?php require dirname(__DIR__) . '/partials/founders.php'; ?>
     </div>
 </section>

@@ -4,7 +4,7 @@
         <div class="section-heading">
             <h2>Services Offered</h2>
             <ul class="feature-list"><?php foreach ($service['features'] as $feature): ?><li><?php icon('check'); ?><?= e($feature) ?></li><?php endforeach; ?></ul>
-            <a class="button button-primary" href="<?= e(pageUrl('contact', ['type' => $slug])) ?>#inquiry">Request a Quote <?php icon('arrow'); ?></a>
+            <a class="button button-primary" href="<?= e(pageUrl('contact', ['type' => $slug])) ?>#inquiry">Request a Quote <?php arrowRelay(); ?></a>
         </div>
         <img class="detail-image" width="1200" height="800" src="<?= e(site('assets/' . $service['image'])) ?>" alt="<?= e($service['image_alt']) ?>">
     </div>

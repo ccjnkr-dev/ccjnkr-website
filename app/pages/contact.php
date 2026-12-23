@@ -11,10 +11,11 @@ require dirname(__DIR__) . '/partials/page-intro.php';
         <div>
             <div class="section-heading">
                 <h2>Request a Quote</h2>
+                <p>We prepare your estimate after discussing the work you need.</p>
             </div>
             <?php if ($confirmation): ?><p class="notice success" role="status" tabindex="-1"><?= e($confirmation) ?></p><?php endif; ?>
             <?php if ($errors): ?><p class="notice error" role="alert" tabindex="-1"><?= e($errors['form'] ?? 'Check the fields below and try again.') ?></p><?php endif; ?>
-            <form class="form inquiry-form" method="post" action="<?= e(pageUrl('contact')) ?>#inquiry">
+            <form class="form inquiry-form"<?= $confirmation ? ' data-inquiry-confirmed' : '' ?> method="post" action="<?= e(pageUrl('contact')) ?>#inquiry">
                 <input type="hidden" name="csrf" value="<?= e(csrf()) ?>">
                 <input type="hidden" name="request_key" value="<?= e(bin2hex(random_bytes(32))) ?>">
                 <div hidden><label>Leave empty <input name="company_website" tabindex="-1" autocomplete="off"></label></div>
@@ -56,8 +57,9 @@ require dirname(__DIR__) . '/partials/page-intro.php';
                 <?php endforeach; ?>
                 <div class="wide">
                     <button class="button button-primary inquiry-submit" type="submit">
-                        <span class="inquiry-submit-ready">Submit Inquiry <?php icon('arrow'); ?></span>
+                        <span class="inquiry-submit-ready">Submit Inquiry <?php arrowRelay(); ?></span>
                         <span class="inquiry-submit-sending">Sending inquiry…</span>
+                        <span class="inquiry-submit-sent">Sent <?php icon('check'); ?></span>
                     </button>
                     <span class="visually-hidden" role="status" data-inquiry-status></span>
                 </div>

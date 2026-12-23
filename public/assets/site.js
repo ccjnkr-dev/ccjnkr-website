@@ -9,6 +9,7 @@ if (header) {
 
     function showAbout(open, animate = false) {
         about.toggleAttribute("data-animate", animate);
+        toggle.toggleAttribute("data-pointer-toggle", animate);
         toggle.setAttribute("aria-expanded", String(open));
         about.inert = !open;
         about.hidden = !open;
@@ -56,7 +57,9 @@ if (homeIndex) {
         link,
         section: document.getElementById(link.hash.slice(1)),
     })).filter(item => item.section);
+    const sectionMotion = matchMedia("(prefers-reduced-motion: no-preference)");
     let activeLink = null;
+    let hopAnimation = null;
     let scheduled = false;
 
     function alignIndicator() {
@@ -80,6 +83,8 @@ if (homeIndex) {
         }
 
         if (nextLink !== activeLink) {
+            const previousLink = activeLink;
+            hopAnimation?.cancel();
             activeLink?.removeAttribute("aria-current");
             activeLink = nextLink;
             indicator.hidden = !activeLink;
@@ -89,6 +94,12 @@ if (homeIndex) {
                 const bounds = activeLink.getBoundingClientRect();
                 if (bounds.left < origin.left || bounds.right > origin.right) {
                     indexInner.scrollLeft += bounds.left - origin.left - (origin.width - bounds.width) / 2;
+                }
+                if (previousLink && sectionMotion.matches && typeof indicator.animate === "function") {
+                    hopAnimation = indicator.animate(
+                        [{ translate: "0 0" }, { translate: "0 -3px", offset: .4 }, { translate: "0 0" }],
+                        { duration: 240, easing: "cubic-bezier(.23, 1, .32, 1)" }
+                    );
                 }
             }
         }
@@ -101,6 +112,7 @@ if (homeIndex) {
         requestAnimationFrame(markSection);
     }
 
+    sectionMotion.addEventListener("change", () => hopAnimation?.cancel());
     scheduleMarkSection();
     window.addEventListener("scroll", scheduleMarkSection, { passive: true });
     window.addEventListener("hashchange", scheduleMarkSection);
@@ -146,6 +158,21 @@ for (const spotlight of document.querySelectorAll(".card-spotlight")) {
         spotlight.classList.add("is-visible");
     });
     card.addEventListener("pointerleave", () => spotlight.classList.remove("is-visible"));
+}
+
+for (const ring of document.querySelectorAll(".project-cursor-ring")) {
+    const target = ring.parentElement;
+    function hideRing() {
+        ring.classList.remove("is-visible");
+    }
+    target.addEventListener("pointermove", event => {
+        if (!pointerMotion.matches || event.pointerType !== "mouse") return;
+        const bounds = target.getBoundingClientRect();
+        ring.style.transform = `translate(${event.clientX - bounds.left}px, ${event.clientY - bounds.top}px) translate(-50%, -50%)`;
+        ring.classList.add("is-visible");
+    });
+    target.addEventListener("pointerleave", hideRing);
+    pointerMotion.addEventListener("change", hideRing);
 }
 
 const inquiryTotal = document.querySelector("[data-count-up]");
@@ -229,16 +256,33 @@ if (inquiry) {
     status?.focus({ preventScroll: true });
     const button = inquiry.querySelector('button[type="submit"]');
     const sendingStatus = inquiry.querySelector("[data-inquiry-status]");
+    let sentTimer;
+
+    function resetSubmit() {
+        clearTimeout(sentTimer);
+        button.disabled = false;
+        button.removeAttribute("data-submitting");
+        button.removeAttribute("data-sent");
+        sendingStatus.textContent = "";
+    }
+
+    // A successful server response, rather than a button click, triggers this state.
+    if (inquiry.hasAttribute("data-inquiry-confirmed")) {
+        button.disabled = true;
+        button.setAttribute("data-sent", "");
+        sentTimer = setTimeout(resetSubmit, 1800);
+    }
+    inquiry.addEventListener("input", () => {
+        if (button.hasAttribute("data-sent")) resetSubmit();
+    });
     inquiry.addEventListener("submit", () => {
+        clearTimeout(sentTimer);
+        button.removeAttribute("data-sent");
         button.disabled = true;
         button.setAttribute("data-submitting", "");
         sendingStatus.textContent = "Sending your inquiry.";
     });
-    window.addEventListener("pageshow", (event) => {
-        if (event.persisted) {
-            button.disabled = false;
-            button.removeAttribute("data-submitting");
-            sendingStatus.textContent = "";
-        }
+    window.addEventListener("pageshow", event => {
+        if (event.persisted) resetSubmit();
     });
 }
