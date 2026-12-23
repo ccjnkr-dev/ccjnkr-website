@@ -3,12 +3,13 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header site-header-public">
     <div class="container nav-inner">
-        <a class="brand brand-lockup" href="<?= e(pageUrl()) ?>" aria-label="CCJNKR IT Solutions home" <?= $page === 'home' ? 'aria-current="page"' : '' ?>>
+        <a class="brand brand-lockup" href="<?= e(pageUrl()) ?>" aria-label="CCJNKR IT Solutions home">
             <img src="<?= e(assetUrl('webpage-logo.png')) ?>" alt="" width="160" height="160">
             <span>CCJNKR <small>IT Solutions</small></span>
         </a>
         <button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation" hidden><?php icon('menu'); ?> Menu</button>
         <nav class="navigation" id="navigation" aria-label="Main navigation">
+            <a href="<?= e(pageUrl()) ?>" <?= $page === 'home' ? 'aria-current="page"' : '' ?>><span class="roll-label"><span>Home</span><span aria-hidden="true">Home</span></span></a>
             <a href="<?= e(pageUrl('services')) ?>" <?= in_array($page, ['services', 'service'], true) ? 'aria-current="page"' : '' ?>><span class="roll-label"><span>Services</span><span aria-hidden="true">Services</span></span></a>
             <a href="<?= e(pageUrl('projects')) ?>" <?= in_array($page, ['projects', 'sample-projects', 'project'], true) ? 'aria-current="page"' : '' ?>><span class="roll-label"><span>Projects</span><span aria-hidden="true">Projects</span></span></a>
             <div class="nav-about">

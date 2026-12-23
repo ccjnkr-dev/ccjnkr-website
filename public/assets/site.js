@@ -195,48 +195,6 @@ if (inquiryTotal) {
     }
 }
 
-const heroVideo = document.querySelector(".hero-visual video");
-if (heroVideo) {
-    const control = document.querySelector(".hero-playback");
-    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-    let wantsPlayback = !reducedMotion.matches;
-    let visible = true;
-
-    function syncHeroPlayback() {
-        control.toggleAttribute("data-paused", !wantsPlayback);
-        control.textContent = wantsPlayback ? "Pause animation" : "Play animation";
-        if (!wantsPlayback || !visible || document.hidden) {
-            heroVideo.pause();
-            return;
-        }
-        heroVideo.play().catch(error => {
-            if (error.name !== "AbortError" && wantsPlayback && visible && !document.hidden) {
-                wantsPlayback = false;
-                syncHeroPlayback();
-            }
-        });
-    }
-
-    control.hidden = false;
-    control.addEventListener("click", () => {
-        wantsPlayback = !wantsPlayback;
-        syncHeroPlayback();
-    });
-    reducedMotion.addEventListener("change", () => {
-        if (reducedMotion.matches) wantsPlayback = false;
-        syncHeroPlayback();
-    });
-    document.addEventListener("visibilitychange", syncHeroPlayback);
-    if ("IntersectionObserver" in window) {
-        const observer = new IntersectionObserver(([entry]) => {
-            visible = entry.isIntersecting;
-            syncHeroPlayback();
-        });
-        observer.observe(heroVideo);
-    }
-    syncHeroPlayback();
-}
-
 const publicPage = document.querySelector(".public-page");
 if (publicPage && "IntersectionObserver" in window) {
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");

@@ -11,12 +11,6 @@
             <div class="hero-frame">
                 <img src="<?= e(assetUrl('hero-workbench.webp')) ?>" alt="Illustration of a website on a laptop beside an open desktop computer" width="1440" height="900" fetchpriority="high">
             </div>
-            <div class="hero-brand-motion">
-                <video aria-hidden="true" muted loop playsinline preload="none" poster="<?= e(assetUrl('hero-video-poster.webp')) ?>">
-                    <source src="<?= e(assetUrl('hero-video.mp4')) ?>" type="video/mp4">
-                </video>
-                <button class="hero-playback" type="button" hidden>Pause animation</button>
-            </div>
         </div>
     </div>
 </section>
